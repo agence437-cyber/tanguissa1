@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livres PDF - TANGUISSA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu a:hover {
+            color: #667eea;
+        }
+
+        .nav-menu a.active {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Header */
+        .page-header {
+            max-width: 1200px;
+            margin: 1rem auto 2rem;
+            padding: 0 2rem;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Search Bar */
+        .search-section {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 2rem;
+        }
+
+        .search-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tag {
+            padding: 0.5rem 1.5rem;
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Books Grid */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .book-author {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-read {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-read:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-download {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-download:hover {
+            background: #e0e0e0;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                TANGUISSA
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="library.html" class="active"><i class="fas fa-books"></i> Bibliothèque</a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i> Espace membre</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> À propos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="library.html">Bibliothèque</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Livres PDF</span>
+    </div>
+
+    <!-- Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-file-pdf"></i> Livres PDF</h1>
+        <p>Explorez notre collection de livres numériques</p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-bar">
+            <i class="fas fa-search" style="color: #667eea; font-size: 1.2rem;"></i>
+            <input type="text" placeholder="Rechercher un livre par titre, auteur ou catégorie..." id="searchInput">
+            <button onclick="searchBooks()"><i class="fas fa-search"></i> Rechercher</button>
+        </div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-tags">
+                <div class="filter-tag active" onclick="filterBooks('all')">Tous</div>
+                <div class="filter-tag" onclick="filterBooks('science')">Sciences</div>
+                <div class="filter-tag" onclick="filterBooks('literature')">Littérature</div>
+                <div class="filter-tag" onclick="filterBooks('history')">Histoire</div>
+                <div class="filter-tag" onclick="filterBooks('technology')">Technologie</div>
+                <div class="filter-tag" onclick="filterBooks('art')">Art</div>
+                <div class="filter-tag" onclick="filterBooks('philosophy')">Philosophie</div>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="books-grid" id="booksGrid">
+            <!-- Book 1 -->
+            <div class="book-card" data-category="science">
+                <div class="book-cover">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Sciences</span>
+                    <div class="book-title">Introduction à la Physique Quantique</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Dr. Marie Dupont
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 245 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card" data-category="literature">
+                <div class="book-cover">
+                    <i class="fas fa-feather"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Littérature</span>
+                    <div class="book-title">Les Grands Classiques Français</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Jean Martin
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 380 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2023</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card" data-category="technology">
+                <div class="book-cover">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Technologie</span>
+                    <div class="book-title">Programmation Web Moderne</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Sophie Lambert
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 420 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2025</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card" data-category="history">
+                <div class="book-cover">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Histoire</span>
+                    <div class="book-title">Histoire de l'Afrique Contemporaine</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Prof. Amadou Diallo
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 310 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="book-card" data-category="philosophy">
+                <div class="book-cover">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Philosophie</span>
+                    <div class="book-title">Pensées et Réflexions Modernes</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Dr. Pierre Leblanc
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 280 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card" data-category="art">
+                <div class="book-cover">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="book-info">
+                    <span class="book-category">Art</span>
+                    <div class="book-title">L'Art Africain Contemporain</div>
+                    <div class="book-author">
+                        <i class="fas fa-user"></i>
+                        Fatou Ndiaye
+                    </div>
+                    <div class="book-meta">
+                        <span><i class="fas fa-file"></i> 195 pages</span>
+                        <span><i class="fas fa-calendar"></i> 2025</span>
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn-action btn-read">
+                            <i class="fas fa-book-reader"></i> Lire
+                        </button>
+                        <button class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 TANGUISSA - Bibliothèque Numérique. Tous droits réservés.</p>
+        <p>Éducation accessible pour tous</p>
+    </footer>
+
+    <script>
+        // Filter functionality
+        function filterBooks(category) {
+            const cards = document.querySelectorAll('.book-card');
+            const tags = document.querySelectorAll('.filter-tag');
+            
+            // Update active tag
+            tags.forEach(tag => tag.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search functionality
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.book-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.book-title').textContent.toLowerCase();
+                const author = card.querySelector('.book-author').textContent.toLowerCase();
+                const category = card.querySelector('.book-category').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || author.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+    </script>
+</body>
+</html>
